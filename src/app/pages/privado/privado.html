@@ -1,0 +1,23 @@
+<header>
+  <button (click)="logout()">Sair</button>
+</header>
+<main>
+  <h3> Sessão criada</h3>
+  <p>
+    <button (click)="consultarDadosUsuario()">Consultar dados usuário</button>
+  </p>
+  <div *ngIf="usuario$ | async as usuario; else loading">
+    <h3>Dados do usuário:</h3>
+    <p>Nome: {{ usuario.nome }}</p>
+    <p>Email: {{ usuario.email }}</p>
+    <p>Login: {{ usuario.login }}</p>
+    <p>Perfil:
+      @for (perfil of usuario.perfil; track perfil){
+        <li>{{ perfil }}</li>
+      }
+    </p>
+  </div>
+  <ng-template #loading>
+    <p>Carregando...</p>
+  </ng-template>
+</main>
